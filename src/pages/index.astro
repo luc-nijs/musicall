@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import { SHEET_CSV_URL, EXAMPLE_NEWS, recordsFromCSV, current, newsHtml } from '../lib/news.js';
+
+// News is written into the page at the build (for search engines); the browser
+// then reads the sheet again, so new items show without waiting for a rebuild.
+// Until the sheet exists, the example items show.
+let news = SHEET_CSV_URL ? [] : EXAMPLE_NEWS;
+if (SHEET_CSV_URL) {
+  try {
+    const res = await fetch(SHEET_CSV_URL, { signal: AbortSignal.timeout(20000) });
+    if (res.ok) news = recordsFromCSV(await res.text());
+  } catch {}
+}
+const shown = current(news);
+---
+<Base title="Home" path="/">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Music<span>ALL</span></h1>
+        <p class="subtitle">Musical care as a pathway to learning for all children in early childhood education and care</p>
+      </div>
+      <img class="hero-logo" src="/images/logo-animated.svg" alt="MusicALL logo" width="360" height="360" />
+    </div>
+  </section>
+
+  <div class="wrap two">
+    <section class="about">
+      <p class="kicker">The project</p>
+      <h2>Every child, every voice</h2>
+      <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p>
+      <div class="links"><a class="btn solid" href="/about">About the project</a><a class="btn ghost" href="/survey">Take the survey</a></div>
+    </section>
+
+    <section class="news" id="news" hidden={!shown.length}>
+      <div class="news-box">
+        <h2>News</h2>
+        <div id="news-list" set:html={newsHtml(shown)}></div>
+      </div>
+    </section>
+  </div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Picture">
+    <img src="" alt="" referrerpolicy="no-referrer" />
+    <button class="close" type="button" aria-label="Close">×</button>
+  </dialog>
+</Base>
+
+<script>
+  // A click on a news picture shows it large; a click anywhere or Esc closes it.
+  const box = document.getElementById('lightbox') as HTMLDialogElement;
+  const big = box.querySelector('img')!;
+  document.getElementById('news-list')!.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest('.news-zoom');
+    if (!btn) return;
+    big.src = btn.querySelector('img')!.currentSrc;
+    box.showModal();
+  });
+  box.addEventListener('click', () => box.close());
+  box.addEventListener('close', () => { big.src = ''; });
+</script>
+
+<script>
+  import { SHEET_CSV_URL, recordsFromCSV, current, newsHtml } from '../lib/news.js';
+  if (SHEET_CSV_URL) {
+    // Cache-bust per minute so a sheet edit is not masked by a stale copy.
+    fetch(SHEET_CSV_URL + '&v=' + Math.floor(Date.now() / 60000), { cache: 'no-cache' })
+      .then((res) => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.text(); })
+      .then((text) => {
+        const shown = current(recordsFromCSV(text));
+        const list = document.getElementById('news-list');
+        const fresh = document.createElement('div');
+        fresh.innerHTML = newsHtml(shown);
+        // Redraw only when the news changed, so pictures already showing don't reload.
+        if (fresh.innerHTML !== list.innerHTML) list.innerHTML = fresh.innerHTML;
+        document.getElementById('news').hidden = !shown.length;
+      })
+      .catch(() => {});
+  }
+</script>

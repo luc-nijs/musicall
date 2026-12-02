@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+
+// One entry per person. Add `photo: '/images/team-<name>.jpg'` once there is a picture;
+// until then the initials show in a coloured circle.
+const people = [
+  { name: 'Kyriaki Pafiou', role: 'PhD student', detail: 'Doctoral researcher', photo: '/images/team-kyriaki-pafiou.jpg', profile: 'https://www.uni.lu/fhse-en/people/kyriaki-pafiou/' },
+  { name: 'Potheini Vaiouli', role: 'Supervisor', detail: 'Assistant professor in Formal Learning in Early Childhood', photo: '/images/team-potheini-vaiouli.jpg', profile: 'https://www.uni.lu/fhse-en/people/potheini-vaiouli/' },
+];
+const initials = (n) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
+---
+<Base title="Team" path="/team">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">Team</p>
+      <h1>The people behind MusicALL</h1>
+    </div>
+  </section>
+
+  <div class="wrap people">
+    {people.map((p) => (
+      <div class="person">
+        {p.photo
+          ? <img class="photo" src={p.photo} alt="" width="160" height="160" />
+          : <div class="photo" aria-hidden="true">{initials(p.name)}</div>}
+        <h3>{p.name}</h3>
+        <p class="role"><b>{p.role}</b></p>
+        {p.detail && <p class="role">{p.detail}</p>}
+        {p.profile && <p class="role profile"><a href={p.profile} target="_blank" rel="noopener">University profile</a></p>}
+      </div>
+    ))}
+  </div>
+</Base>

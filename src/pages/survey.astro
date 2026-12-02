@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+
+// The online survey, one link per language (same links as the QR codes on the flyer).
+const SURVEY = 'https://ulsurvey.uni.lu/index.php/197257?lang=';
+const languages = [
+  { code: 'en', label: 'English' },
+  { code: 'fr', label: 'Français' },
+  { code: 'de', label: 'Deutsch' },
+  { code: 'pt', label: 'Português' },
+];
+---
+<Base title="Survey" path="/survey" description="Do you have a child aged 4–12? Take part in the MusicALL online survey about children's musical activities in educational settings in Luxembourg.">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">Survey</p>
+      <h1>Do you have a child aged 4–12?</h1>
+      <p class="intro"><b class="voice">We need your voice!</b> Our project, MusicALL, explores children’s access to and participation in musical activities within educational settings in Luxembourg.</p>
+    </div>
+  </section>
+
+  <div class="wrap prose">
+    <h2>Take part in our online survey</h2>
+    <p>Choose your preferred language:</p>
+    <div class="survey-langs">
+      {languages.map((l) => (
+        <a class="lang" lang={l.code} href={SURVEY + l.code} target="_blank" rel="noopener">{l.label}</a>
+      ))}
+    </div>
+
+    <img class="call-photo" src="/images/call-children-music.jpg" alt="Children laughing and playing drums together" width="615" height="191" />
+
+    <div class="contact-card ask">
+      <h2>Questions?</h2>
+      <a class="btn solid" href="/contact">Get in touch</a>
+    </div>
+  </div>
+</Base>

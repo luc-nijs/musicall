@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 75 460 420" role="img" aria-label="MusicAll logo">
+  <!-- four coloured arcs around a music note; drawn from the original logo -->
+  <g fill="none" stroke-width="46" stroke-linecap="round" transform="rotate(0 310 285)">
+    <circle cx="310" cy="285" r="192" pathLength="360" stroke="#5ba8a0" stroke-dasharray="66 294" stroke-dashoffset="-228"/>
+    <circle cx="310" cy="285" r="192" pathLength="360" stroke="#ebba5e" stroke-dasharray="66 294" stroke-dashoffset="-316"/>
+    <circle cx="310" cy="285" r="192" pathLength="360" stroke="#da7862" stroke-dasharray="70 290" stroke-dashoffset="-44"/>
+    <circle cx="310" cy="285" r="192" pathLength="360" stroke="#8b7fe0" stroke-dasharray="70 290" stroke-dashoffset="-137"/>
+  </g>
+  <g fill="#212945">
+    <rect x="318" y="190" width="14" height="150" rx="7"/>
+    <ellipse cx="294" cy="341" rx="42" ry="29" transform="rotate(-22 294 341)"/>
+    <path d="M326 205 C 338 232, 388 250, 380 308 C 370 276, 350 262, 330 258 Z"/>
+  </g>
+</svg>

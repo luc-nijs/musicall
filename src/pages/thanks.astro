@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+
+// The organisations to thank. Add `logo: '/images/<file>'` and `link: 'https://…'` when known.
+const supporters = [];
+---
+<Base title="Thanks!" path="/thanks">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">Thanks!</p>
+      <h1>Thank you</h1>
+      <p class="intro">We are grateful to the following organisation for supporting the MusicALL project.</p>
+    </div>
+  </section>
+
+  <div class="wrap prose">
+    {supporters.length
+      ? <ul class="supporters">{supporters.map((s) => <li>{s.link ? <a href={s.link} target="_blank" rel="noopener">{s.name}</a> : s.name}</li>)}</ul>
+      : <p class="note">The name of the organisation will follow here.</p>}
+  </div>
+</Base>

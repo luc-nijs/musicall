@@ -1,0 +1,60 @@
+---
+import '../styles/site.css';
+import { nav } from '../data/nav.js';
+
+interface Props { title: string; description?: string; path: string }
+const { title, description = 'MusicALL: musical care as a pathway to learning for all children in early childhood education and care. A project at the University of Luxembourg.', path } = Astro.props;
+const fullTitle = path === '/' ? 'MusicALL | Musical care as a pathway to learning for all children' : `${title} | MusicALL`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="rainbow"></div>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="/"><img src="/images/logo-animated.svg" alt="" width="40" height="40" /><b>Music<span>ALL</span></b></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        <nav class="menu" id="menu" aria-label="Site">
+          <ul>
+            {nav.map((item) => (
+              <li><a href={item.href} aria-current={item.href === path ? 'page' : undefined}>{item.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <img src="/images/logo-unilu.jpg" alt="Université du Luxembourg" width="135" height="84" />
+        <p>Copyright © Université du Luxembourg 2026. All rights reserved</p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var b = document.querySelector('.menu-toggle');
+        b.addEventListener('click', function () {
+          var open = b.getAttribute('aria-expanded') === 'true';
+          b.setAttribute('aria-expanded', String(!open));
+          document.querySelector('.menu').classList.toggle('open', !open);
+        });
+      })();
+    </script>
+  </body>
+</html>
