@@ -155,3 +155,15 @@ h3 { font: 700 22px/1.3 var(--serif); }
 .contact-form .status.error { color: #b8452f; }
 .contact-form + .contact-card { margin-top: 30px; }
 @media (max-width: 560px) { .contact-form { padding: 20px 18px 24px; } .contact-form .row { grid-template-columns: 1fr; gap: 0; } }
+
+/* ---------- thanks ---------- */
+.prose ul.supporters { list-style: none; padding: 0; margin-top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.prose .supporters li + li { margin-top: 0; }
+.supporter { display: flex; flex-direction: column; justify-content: center; gap: 14px; height: 100%; padding: 22px 22px 20px; border-radius: 26px; background: var(--warm); border-top: 8px solid var(--teal); text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.supporters li:nth-child(2n) .supporter { border-top-color: var(--coral); }
+.supporter:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(36, 50, 56, .12); }
+.supporter .logo-panel { display: grid; place-items: center; height: 130px; padding: 18px 22px; border-radius: 16px; background: #fff; }
+.supporter .logo-panel img { max-height: 100%; width: auto; max-width: 100%; }
+.supporter b { font: 700 26px/1.2 var(--serif); }
+.supporter .site { text-align: center; color: var(--teal-dark); font-weight: 700; font-size: 16px; }
+@media (max-width: 560px) { .prose ul.supporters { grid-template-columns: 1fr; } }

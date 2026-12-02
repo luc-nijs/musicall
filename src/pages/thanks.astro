@@ -1,8 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 
-// The organisations to thank. Add `logo: '/images/<file>'` and `link: 'https://…'` when known.
-const supporters = [];
+// The organisations to thank. `logo` is optional; without it the name is shown.
+const supporters = [
+  { name: 'Info-Handicap', link: 'https://info-handicap.lu/fr/', logo: '/images/supporter-info-handicap.png' },
+  { name: 'Cerebra', link: 'https://cerebra.lu/', logo: '/images/supporter-cerebra.png' },
+];
+const host = (url) => new URL(url).hostname.replace(/^www\./, '');
 ---
 <Base title="Thanks!" path="/thanks">
   <section class="page-head">
@@ -15,7 +19,18 @@ const supporters = [];
 
   <div class="wrap prose">
     {supporters.length
-      ? <ul class="supporters">{supporters.map((s) => <li>{s.link ? <a href={s.link} target="_blank" rel="noopener">{s.name}</a> : s.name}</li>)}</ul>
+      ? <ul class="supporters">
+          {supporters.map((s) => (
+            <li>
+              <a class="supporter" href={s.link} target="_blank" rel="noopener">
+                {s.logo
+                  ? <span class="logo-panel"><img src={s.logo} alt={s.name} /></span>
+                  : <b>{s.name}</b>}
+                <span class="site">{host(s.link)} ↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       : <p class="note">The names of the organisations will follow here.</p>}
   </div>
 </Base>
