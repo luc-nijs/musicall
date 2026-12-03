@@ -50,6 +50,16 @@ const fullTitle = path === '/' ? 'MusicALL | Musical care as a pathway to learni
     </footer>
 
     <script is:inline>
+      // Each "ALL" of MusicALL in the text gets the next colour of the logo, starting at a random one on each visit.
+      window.paintAll = function () {
+        var c = ['#E8735A', '#4A90D9', '#3AA6A0', '#8C7AE6', '#E86A9E', '#F08A3E', '#7BB662'];
+        var start = window.allStart = window.allStart ?? Math.floor(Math.random() * c.length);
+        document.querySelectorAll('main .all').forEach(function (e, i) { e.style.color = c[(start + i) % c.length]; });
+      };
+      window.paintAll();
+    </script>
+
+    <script is:inline>
       (function () {
         var b = document.querySelector('.menu-toggle');
         b.addEventListener('click', function () {

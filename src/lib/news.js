@@ -93,7 +93,7 @@ export function newsHtml(recs) {
     r = { ...r, link: local(r.link) };
     const ext = /^https?:/i.test(r.link || '');
     const see = r.link ? ` <a class="more" href="${esc(r.link)}"${ext ? ' target="_blank" rel="noopener"' : ''}>see here</a>` : '';
-    return `<div class="news-item"><p>${textHtml(r.text)}${see}</p>${pictureHtml(r.picture)}</div>`;
+    return `<div class="news-item"><p>${textHtml(r.text).replace(/MusicALL/g, 'Music<span class="all">ALL</span>')}${see}</p>${pictureHtml(r.picture)}</div>`;
   }).join('');
 }
 

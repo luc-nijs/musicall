@@ -29,7 +29,7 @@ const shown = current(news);
     <section class="about">
       <p class="kicker">The project</p>
       <h2>Every child, every voice</h2>
-      <p class="lead">MusicALL explores the conditions that shape young children's access to and participation in musical activities.</p>
+      <p class="lead">Music<span class="all">ALL</span> explores the conditions that shape young children's access to and participation in musical activities.</p>
       <p>Our goal is to better understand the opportunities and barriers children experience and to contribute to more accessible and meaningful musical experiences for all children, particularly those who experience challenges and/or other identified disabilities.</p>
       <div class="links"><a class="btn solid" href="/about">About the project</a><a class="btn ghost" href="/survey">Take the survey</a></div>
     </section>
@@ -74,7 +74,7 @@ const shown = current(news);
         const fresh = document.createElement('div');
         fresh.innerHTML = newsHtml(shown);
         // Redraw only when the news changed, so pictures already showing don't reload.
-        if (fresh.innerHTML !== list.innerHTML) list.innerHTML = fresh.innerHTML;
+        if (fresh.innerHTML !== list.innerHTML) { list.innerHTML = fresh.innerHTML; (window as any).paintAll?.(); }
         document.getElementById('news').hidden = !shown.length;
       })
       .catch(() => {});
