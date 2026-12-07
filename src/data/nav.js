@@ -4,6 +4,7 @@ export const nav = [
   { label: 'About', href: '/about' },
   { label: 'Survey', href: '/survey' },
   { label: 'Team', href: '/team' },
-  { label: 'Thanks!', href: '/thanks' },
+  // Hidden from the menu for now; the page still exists at /thanks.
+  // { label: 'Thanks!', href: '/thanks' },
   { label: 'Contact', href: '/contact' },
 ];
