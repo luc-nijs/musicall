@@ -1,0 +1,43 @@
+---
+// The Team page, in English (src/pages/team.astro) and French (src/pages/fr/team.astro).
+import Base from '../../layouts/Base.astro';
+import { localize } from '../../data/i18n.js';
+
+interface Props { lang: 'en' | 'fr' }
+const { lang } = Astro.props;
+
+// One entry per person. Add `photo: '/images/team-<name>.jpg'` once there is a picture;
+// until then the initials show in a coloured circle. `fr` holds the French role and detail.
+const people = [
+  { name: 'Kyriaki Pafiou', role: 'PhD student', detail: 'Doctoral researcher', fr: { role: 'Doctorante', detail: 'Chercheuse doctorale' }, photo: '/images/team-kyriaki-pafiou.jpg', profile: 'https://www.uni.lu/fhse-en/people/kyriaki-pafiou/' },
+  { name: 'Potheini Vaiouli', role: 'Supervisor', detail: 'Assistant professor in Formal Learning in Early Childhood', fr: { role: 'Directrice de thèse', detail: "Professeure assistante en apprentissage formel dans la petite enfance" }, photo: '/images/team-potheini-vaiouli.jpg', profile: 'https://www.uni.lu/fhse-en/people/potheini-vaiouli/' },
+];
+const initials = (n) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
+const fr = lang === 'fr';
+---
+<Base title={fr ? 'Équipe' : 'Team'} path={localize('/team', lang)} lang={lang}>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">{fr ? 'Équipe' : 'Team'}</p>
+      <h1>{fr ? 'Les personnes derrière ' : 'The people behind '}Music<span class="all">ALL</span></h1>
+    </div>
+  </section>
+
+  <div class="wrap people">
+    {people.map((p) => {
+      const role = fr ? p.fr.role : p.role;
+      const detail = fr ? p.fr.detail : p.detail;
+      return (
+        <div class="person">
+          {p.photo
+            ? <img class="photo" src={p.photo} alt="" width="160" height="160" />
+            : <div class="photo" aria-hidden="true">{initials(p.name)}</div>}
+          <h3>{p.name}</h3>
+          <p class="role"><b>{role}</b></p>
+          {detail && <p class="role">{detail}</p>}
+          {p.profile && <p class="role profile"><a href={p.profile} target="_blank" rel="noopener">{fr ? 'Profil universitaire' : 'University profile'}</a></p>}
+        </div>
+      );
+    })}
+  </div>
+</Base>

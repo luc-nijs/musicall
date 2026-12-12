@@ -1,13 +1,19 @@
 ---
 import '../styles/site.css';
 import { nav } from '../data/nav.js';
+import { languages, localize, ui } from '../data/i18n.js';
 
-interface Props { title: string; description?: string; path: string }
-const { title, description = 'MusicALL: musical care as a pathway to learning for all children in early childhood education and care. A project at the University of Luxembourg.', path } = Astro.props;
-const fullTitle = path === '/' ? 'MusicALL | Musical care as a pathway to learning for all children' : `${title} | MusicALL`;
+// `path` is the page's address in its own language, e.g. '/about' or '/fr/about'.
+interface Props { title: string; description?: string; path: string; lang?: 'en' | 'fr' }
+const { title, path, lang = 'en' } = Astro.props;
+const t = ui[lang];
+const description = Astro.props.description || t.description;
+const isHome = path === '/' || path === '/fr/';
+const fullTitle = isHome ? t.homeTitle : `${title} | MusicALL`;
+const site = 'https://www.musicall.lu';
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -17,6 +23,7 @@ const fullTitle = path === '/' ? 'MusicALL | Musical care as a pathway to learni
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {path !== '/404' && languages.map((l) => <link rel="alternate" hreflang={l.code} href={site + localize(path, l.code)} />)}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet" />
@@ -25,11 +32,18 @@ const fullTitle = path === '/' ? 'MusicALL | Musical care as a pathway to learni
     <div class="rainbow"></div>
     <header class="site-header">
       <div class="wrap">
-        <a class="logo" href="/"><img src="/images/logo-animated.svg" alt="" width="40" height="40" /><b>Music<span>ALL</span></b></a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        <a class="logo" href={localize('/', lang)}><img src="/images/logo-animated.svg" alt="" width="40" height="40" /><b>Music<span>ALL</span></b></a>
+        <nav class="lang-switch" aria-label={t.languageSwitch}>
+          {languages.map((l) => (
+            l.code === lang
+              ? <span aria-current="true" lang={l.code} title={l.name}>{l.label}</span>
+              : <a href={localize(path === '/404' ? '/' : path, l.code)} hreflang={l.code} lang={l.code} title={l.name}>{l.label}</a>
+          ))}
+        </nav>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">{t.menu}</button>
         <nav class="menu" id="menu" aria-label="Site">
           <ul>
-            {nav.map((item) => (
+            {nav[lang].map((item) => (
               <li><a href={item.href} aria-current={item.href === path ? 'page' : undefined}>{item.label}</a></li>
             ))}
           </ul>
@@ -44,7 +58,7 @@ const fullTitle = path === '/' ? 'MusicALL | Musical care as a pathway to learni
     <footer class="site-footer">
       <div class="wrap">
         <img src="/images/logo-unilu.jpg" alt="Université du Luxembourg" width="135" height="84" />
-        <p>Copyright © Université du Luxembourg 2026. All rights reserved</p>
+        <p>{t.copyright}</p>
       </div>
     </footer>
 

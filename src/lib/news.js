@@ -1,5 +1,5 @@
 // News box on the home page, from the MusicAll_news sheet (columns Text, Link,
-// Picture, Until, Publish), as on the other sites. Used when the site is built,
+// Picture, Until, Publish, and optionally Text FR for the French home page), as on the other sites. Used when the site is built,
 // by the picture copies, and in the visitor's browser (to read the sheet live).
 export const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -60,6 +60,8 @@ export function recordsFromCSV(text) {
     if (/^(n|no|false|0|hide)$/i.test(get('publish'))) return null;
     return {
       text: get('text').replace(/\s+/g, ' '),
+      // French text, if the sheet has a "Text FR" column and it is filled in; else the English text shows.
+      textFr: col('text fr') === -1 ? '' : get('text fr').replace(/\s+/g, ' '),
       link: get('link') && webAddress(get('link')),
       picture: get('picture') && webAddress(get('picture')),
       until: untilDate(get('until')),
@@ -72,7 +74,7 @@ const textHtml = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 
 // A Drive picture loads from the site's own copy, made at the build. A picture
 // added since then falls back to Drive, which needs no-referrer.
-function pictureHtml(link) {
+function pictureHtml(link, lang) {
   if (!link) return '';
   const id = driveId(link);
   const img = !id
@@ -80,7 +82,7 @@ function pictureHtml(link) {
     : `<img class="news-picture" src="/news-pictures/${id}.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" ` +
       `onerror="this.onerror=null;this.src='${driveImageUrl(id)}'">`;
   // A click on the picture shows it large (see the home page script).
-  return `<button class="news-zoom" type="button" aria-label="Enlarge picture">${img}</button>`;
+  return `<button class="news-zoom" type="button" aria-label="${lang === 'fr' ? "Agrandir l'image" : 'Enlarge picture'}">${img}</button>`;
 }
 
 // The sheet's last row shows first, so a row added at the bottom tops the news.
@@ -88,12 +90,18 @@ function pictureHtml(link) {
 const SITE_HOST = 'musicall.lu';
 const local = (u) => (SITE_HOST ? String(u || '').replace(new RegExp('^https?://(www\\.)?' + SITE_HOST.replace(/\./g, '\\.') + '(?=/|$)', 'i'), '') || (u ? '/' : '') : u);
 
-export function newsHtml(recs) {
+// On the French home page, a link to an English page of this site goes to its French version.
+const toFrench = (u) => (/^\/(?!fr(\/|$)|news-pictures\/|images\/)/.test(u) ? (u === '/' ? '/fr/' : '/fr' + u) : u);
+
+export function newsHtml(recs, lang = 'en') {
+  const fr = lang === 'fr';
   return [...recs].reverse().map((r) => {
     r = { ...r, link: local(r.link) };
+    if (fr && r.link) r.link = toFrench(r.link);
+    const text = (fr && r.textFr) || r.text;
     const ext = /^https?:/i.test(r.link || '');
-    const see = r.link ? ` <a class="more" href="${esc(r.link)}"${ext ? ' target="_blank" rel="noopener"' : ''}>see here</a>` : '';
-    return `<div class="news-item"><p>${textHtml(r.text).replace(/MusicALL/g, 'Music<span class="all">ALL</span>')}${see}</p>${pictureHtml(r.picture)}</div>`;
+    const see = r.link ? ` <a class="more" href="${esc(r.link)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${fr ? 'voir ici' : 'see here'}</a>` : '';
+    return `<div class="news-item"><p>${textHtml(text).replace(/MusicALL/g, 'Music<span class="all">ALL</span>')}${see}</p>${pictureHtml(r.picture, lang)}</div>`;
   }).join('');
 }
 

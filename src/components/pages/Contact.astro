@@ -1,0 +1,115 @@
+---
+// The Contact page, in English (src/pages/contact.astro) and French (src/pages/fr/contact.astro).
+import Base from '../../layouts/Base.astro';
+import { localize } from '../../data/i18n.js';
+
+interface Props { lang: 'en' | 'fr' }
+const { lang } = Astro.props;
+
+// The "Web app URL" of google-scripts/ContactForm.gs (ends in /exec). Empty = not connected yet.
+const CONTACT_FORM_URL = 'https://script.google.com/macros/s/AKfycbzmUR7R13Y9bjDmcHd5Os1Ima5t5SpwHKXDpqtfrBO8WShCULlSdSl1UrRTT3_oXm-S/exec';
+
+// The "I am…" choices. `value` is what reaches the sheet, in English whatever the page language.
+const roles = [
+  { value: 'A parent', fr: 'Un parent' },
+  { value: 'A professional in early childhood education and care', fr: "Un professionnel de l'éducation et de l'accueil de la petite enfance" },
+  { value: 'From an organisation', fr: "Membre d'une organisation" },
+  { value: 'Other', fr: 'Autre' },
+];
+
+const t = {
+  en: {
+    title: 'Contact', kicker: 'Contact', h1: 'Get in touch',
+    h2: 'Send us a message', name: 'Your name', email: 'Your email', iam: 'I am…', optional: '(optional)', choose: 'Choose',
+    message: 'Your message', privacy: 'We use your details only to answer your message.', send: 'Send',
+    direct: 'Or write to us directly:', phd: 'PhD researcher', supervisor: 'PhD supervisor',
+    notConnected: 'The form is not connected yet. Please write to us directly by email (below).',
+    sending: 'Sending…',
+    sent: 'Thank you! Your message has been sent. We will get back to you soon.',
+    failed: 'Sorry, the message could not be sent. Please try again, or write to us directly by email (below).',
+  },
+  fr: {
+    title: 'Contact', kicker: 'Contact', h1: 'Nous contacter',
+    h2: 'Envoyez-nous un message', name: 'Votre nom', email: 'Votre adresse e-mail', iam: 'Je suis…', optional: '(facultatif)', choose: 'Choisir',
+    message: 'Votre message', privacy: 'Nous utilisons vos coordonnées uniquement pour répondre à votre message.', send: 'Envoyer',
+    direct: 'Ou écrivez-nous directement :', phd: 'Doctorante', supervisor: 'Directrice de thèse',
+    notConnected: "Le formulaire n'est pas encore connecté. Merci de nous écrire directement par e-mail (ci-dessous).",
+    sending: 'Envoi en cours…',
+    sent: 'Merci ! Votre message a bien été envoyé. Nous vous répondrons rapidement.',
+    failed: "Désolé, le message n'a pas pu être envoyé. Veuillez réessayer, ou écrivez-nous directement par e-mail (ci-dessous).",
+  },
+}[lang];
+---
+<Base title={t.title} path={localize('/contact', lang)} lang={lang}>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">{t.kicker}</p>
+      <h1>{t.h1}</h1>
+      {lang === 'fr'
+        ? <p class="intro">Des questions sur Music<span class="all">ALL</span> ou sur la manière d'y participer ? Nous serons heureux de vous lire.</p>
+        : <p class="intro">Questions about Music<span class="all">ALL</span>, or about taking part? We are happy to hear from you.</p>}
+    </div>
+  </section>
+
+  <div class="wrap prose">
+    <form class="contact-form" id="contact-form" data-url={CONTACT_FORM_URL}
+      data-not-connected={t.notConnected} data-sending={t.sending} data-sent={t.sent} data-failed={t.failed} novalidate>
+      <h2>{t.h2}</h2>
+      <div class="row">
+        <label>{t.name} <input name="name" type="text" autocomplete="name" required maxlength="120" /></label>
+        <label>{t.email} <input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
+      </div>
+      <label>{t.iam} <span class="opt">{t.optional}</span>
+        <select name="role">
+          <option value="">{t.choose}</option>
+          {roles.map((r) => <option value={r.value}>{lang === 'fr' ? r.fr : r.value}</option>)}
+        </select>
+      </label>
+      <label>{t.message} <textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+      <!-- Hidden from people; spam robots fill it in. -->
+      <label class="trap" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+      <p class="privacy">{t.privacy}</p>
+      <button class="btn solid" type="submit">{t.send}</button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="contact-card">
+      <p>{t.direct}</p>
+      <p><b>Kyriaki Pafiou</b>, {t.phd} · <a href="mailto:kyriaki.pafiou@uni.lu">kyriaki.pafiou@uni.lu</a></p>
+      <p><b>Prof. Dr. Potheini Vaiouli</b>, {t.supervisor} · <a href="mailto:potheini.vaiouli@uni.lu">potheini.vaiouli@uni.lu</a></p>
+      <p class="where">Music<span class="all">ALL</span> · Université du Luxembourg</p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const status = form.querySelector('.status') as HTMLElement;
+  const button = form.querySelector('button') as HTMLButtonElement;
+  const words = form.dataset;  // the messages below, in the page's language
+  const opened = Date.now();
+  const say = (text = '', kind = '') => { status.textContent = text; status.className = 'status ' + kind; };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const url = form.dataset.url;
+    if (!url) { say(words.notConnected, 'error'); return; }
+
+    const data = Object.fromEntries(new FormData(form));
+    button.disabled = true;
+    say(words.sending);
+    try {
+      // text/plain keeps this a "simple" request, which Google Apps Script accepts from another site.
+      const res = await fetch(url, { method: 'POST', body: JSON.stringify({ ...data, elapsed: Date.now() - opened }) });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error);
+      form.reset();
+      say(words.sent, 'ok');
+    } catch {
+      say(words.failed, 'error');
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

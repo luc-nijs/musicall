@@ -1,0 +1,121 @@
+---
+// The home page, in English (src/pages/index.astro) and French (src/pages/fr/index.astro).
+import Base from '../../layouts/Base.astro';
+import { localize } from '../../data/i18n.js';
+import { SHEET_CSV_URL, EXAMPLE_NEWS, recordsFromCSV, current, newsHtml } from '../../lib/news.js';
+
+interface Props { lang: 'en' | 'fr' }
+const { lang } = Astro.props;
+const to = (p) => localize(p, lang);
+
+// News is written into the page at the build (for search engines); the browser
+// then reads the sheet again, so new items show without waiting for a rebuild.
+// Until the sheet exists, the example items show.
+let news = SHEET_CSV_URL ? [] : EXAMPLE_NEWS;
+if (SHEET_CSV_URL) {
+  try {
+    const res = await fetch(SHEET_CSV_URL, { signal: AbortSignal.timeout(20000) });
+    if (res.ok) news = recordsFromCSV(await res.text());
+  } catch {}
+}
+const shown = current(news);
+
+const t = {
+  en: {
+    title: 'Home',
+    subtitle: 'Musical care as a pathway to learning for all children in early childhood education and care',
+    logoAlt: 'MusicALL logo',
+    kicker: 'The project',
+    about: 'About the project',
+    survey: 'Take the survey',
+    news: 'News',
+    picture: 'Picture',
+    close: 'Close',
+  },
+  fr: {
+    title: 'Accueil',
+    subtitle: "Le soin musical comme chemin d'apprentissage pour tous les enfants dans l'éducation et l'accueil de la petite enfance",
+    logoAlt: 'Logo MusicALL',
+    kicker: 'Le projet',
+    about: 'Découvrir le projet',
+    survey: "Répondre à l'enquête",
+    news: 'Actualités',
+    picture: 'Image',
+    close: 'Fermer',
+  },
+}[lang];
+---
+<Base title={t.title} path={to('/')} lang={lang}>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Music<span>ALL</span></h1>
+        <p class="subtitle">{t.subtitle}</p>
+      </div>
+      <img class="hero-logo" src="/images/logo-animated.svg" alt={t.logoAlt} width="360" height="360" />
+    </div>
+  </section>
+
+  <div class="wrap two">
+    <section class="about">
+      <p class="kicker">{t.kicker}</p>
+      {lang === 'fr' ? (
+        <>
+          <p class="lead">Music<span class="all">ALL</span> étudie les conditions qui façonnent l'accès des jeunes enfants aux activités musicales et leur participation à celles-ci.</p>
+          <p>Notre objectif est de comprendre les conditions qui déterminent les possibilités des enfants d'accéder aux activités musicales et d'y participer, d'identifier les obstacles qu'ils peuvent rencontrer, et d'explorer comment favoriser des expériences musicales plus équitables et plus riches de sens pour <span class="all">TOUS</span> les enfants, en particulier ceux qui rencontrent des difficultés et/ou présentent d'autres handicaps identifiés.</p>
+        </>
+      ) : (
+        <>
+          <p class="lead">Music<span class="all">ALL</span> explores the conditions that shape young children's access to and participation in musical activities.</p>
+          <p>Our goal is to understand the conditions that shape children's opportunities to access and participate in musical activities, identify the barriers they may encounter, and explore how more equitable and meaningful musical experiences can be fostered for <span class="all">ALL</span> children, particularly those experiencing challenges and/or other identified disabilities.</p>
+        </>
+      )}
+      <div class="links"><a class="btn solid" href={to('/about')}>{t.about}</a><a class="btn ghost" href={to('/survey')}>{t.survey}</a></div>
+    </section>
+
+    <section class="news" id="news" hidden={!shown.length}>
+      <div class="news-box">
+        <h2>{t.news}</h2>
+        <div id="news-list" data-lang={lang} set:html={newsHtml(shown, lang)}></div>
+      </div>
+    </section>
+  </div>
+
+  <dialog class="lightbox" id="lightbox" aria-label={t.picture}>
+    <img src="" alt="" referrerpolicy="no-referrer" />
+    <button class="close" type="button" aria-label={t.close}>×</button>
+  </dialog>
+</Base>
+
+<script>
+  // A click on a news picture shows it large; a click anywhere or Esc closes it.
+  const box = document.getElementById('lightbox') as HTMLDialogElement;
+  const big = box.querySelector('img')!;
+  document.getElementById('news-list')!.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest('.news-zoom');
+    if (!btn) return;
+    big.src = btn.querySelector('img')!.currentSrc;
+    box.showModal();
+  });
+  box.addEventListener('click', () => box.close());
+  box.addEventListener('close', () => { big.src = ''; });
+</script>
+
+<script>
+  import { SHEET_CSV_URL, recordsFromCSV, current, newsHtml } from '../../lib/news.js';
+  if (SHEET_CSV_URL) {
+    // Cache-bust per minute so a sheet edit is not masked by a stale copy.
+    fetch(SHEET_CSV_URL + '&v=' + Math.floor(Date.now() / 60000), { cache: 'no-cache' })
+      .then((res) => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.text(); })
+      .then((text) => {
+        const shown = current(recordsFromCSV(text));
+        const list = document.getElementById('news-list')!;
+        const fresh = document.createElement('div');
+        fresh.innerHTML = newsHtml(shown, list.dataset.lang);
+        // Redraw only when the news changed, so pictures already showing don't reload.
+        if (fresh.innerHTML !== list.innerHTML) { list.innerHTML = fresh.innerHTML; (window as any).paintAll?.(); }
+        document.getElementById('news')!.hidden = !shown.length;
+      })
+      .catch(() => {});
+  }
+</script>

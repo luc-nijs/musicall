@@ -1,0 +1,44 @@
+---
+// The Thanks page, in English (src/pages/thanks.astro) and French (src/pages/fr/thanks.astro).
+import Base from '../../layouts/Base.astro';
+import { localize } from '../../data/i18n.js';
+
+interface Props { lang: 'en' | 'fr' }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+
+// The organisations to thank. `logo` is optional; without it the name is shown.
+const supporters = [
+  { name: 'Info-Handicap', link: 'https://info-handicap.lu/fr/', logo: '/images/supporter-info-handicap.png' },
+  { name: 'Cerebra', link: 'https://cerebra.lu/', logo: '/images/supporter-cerebra.png' },
+];
+const host = (url) => new URL(url).hostname.replace(/^www\./, '');
+---
+<Base title={fr ? 'Merci !' : 'Thanks!'} path={localize('/thanks', lang)} lang={lang}>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">{fr ? 'Merci !' : 'Thanks!'}</p>
+      <h1>{fr ? 'Merci' : 'Thank you'}</h1>
+      {fr
+        ? <p class="intro">Nous remercions les organisations suivantes pour leur soutien au projet Music<span class="all">ALL</span>.</p>
+        : <p class="intro">We are grateful to the following organisations for supporting the Music<span class="all">ALL</span> project.</p>}
+    </div>
+  </section>
+
+  <div class="wrap prose">
+    {supporters.length
+      ? <ul class="supporters">
+          {supporters.map((s) => (
+            <li>
+              <a class="supporter" href={s.link} target="_blank" rel="noopener">
+                {s.logo
+                  ? <span class="logo-panel"><img src={s.logo} alt={s.name} /></span>
+                  : <b>{s.name}</b>}
+                <span class="site">{host(s.link)} ↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      : <p class="note">{fr ? 'Les noms des organisations suivront ici.' : 'The names of the organisations will follow here.'}</p>}
+  </div>
+</Base>

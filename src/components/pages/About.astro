@@ -1,0 +1,85 @@
+---
+// The About page, in English (src/pages/about.astro) and French (src/pages/fr/about.astro).
+import Base from '../../layouts/Base.astro';
+import { localize } from '../../data/i18n.js';
+
+interface Props { lang: 'en' | 'fr' }
+const { lang } = Astro.props;
+---
+{lang === 'fr' ? (
+<Base title="Le projet" path={localize('/about', lang)} lang={lang}>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">À propos</p>
+      <h1>Le projet</h1>
+      <p class="intro">Le soin musical comme chemin d'apprentissage pour tous les enfants dans l'éducation et l'accueil de la petite enfance.</p>
+    </div>
+  </section>
+
+  <div class="wrap prose">
+    <h2>Musique. Participation. Soin.</h2>
+    <p>La musique est bien plus qu'apprendre à jouer d'un instrument ou développer des compétences musicales. C'est pour les enfants une manière de s'exprimer, de communiquer avec les autres et d'explorer le monde qui les entoure.</p>
+    <p>Participer à la musique, c'est plus que simplement être présent. C'est prendre une part active, partager des expériences, apprendre avec les autres et profiter de la musique ensemble. Chaque enfant devrait avoir la possibilité de participer d'une manière qui a du sens pour lui.</p>
+    <p>Le soin, c'est reconnaître les besoins, les intérêts et les manières de vivre la musique de chaque enfant, et y répondre. Il s'agit de créer des expériences musicales accueillantes et bienveillantes, où chaque enfant se sent valorisé, encouragé et capable de participer.</p>
+
+    <h2>Ce que nous faisons</h2>
+    <p>Music<span class="all">ALL</span> étudie les expériences musicales des enfants à l'aide de différentes méthodes de recherche :</p>
+    <ul>
+      <li>Explorer ce que la recherche existante nous apprend sur la participation des enfants à la musique.</li>
+      <li>Recueillir, par une enquête en ligne, le point de vue des parents et des personnes qui s'occupent des enfants sur l'accès de ceux-ci aux activités musicales.</li>
+      <li>Mieux connaître les expériences des familles grâce à des entretiens de suivi.</li>
+      <li>Observer comment les enfants participent aux activités musicales dans différents contextes éducatifs.</li>
+      <li>Comprendre les expériences, les points de vue et les pratiques des éducateurs et enseignants grâce à des entretiens.</li>
+    </ul>
+    <p>En écoutant les familles, en observant les enfants et en interrogeant les enseignants, nous cherchons à identifier ce qui favorise ou limite l'accès des enfants à la musique et leur participation.</p>
+
+    <h2>À qui s'adresse le projet ?</h2>
+    <p>Music<span class="all">ALL</span> s'intéresse en particulier aux enfants de 4 à 12 ans qui rencontrent des difficultés et/ou présentent d'autres handicaps identifiés, et qui risquent d'être exclus des activités musicales.</p>
+    <p>Le projet accueille les points de vue et les expériences :</p>
+    <ul>
+      <li><strong>des parents et des personnes qui s'occupent des enfants</strong> – qui partagent les expériences, les possibilités et les difficultés de leurs enfants dans l'accès à la musique ;</li>
+      <li><strong>des enseignants et des éducateurs</strong> – qui partagent leurs points de vue et leurs expériences dans l'accompagnement de la participation des enfants aux activités musicales ;</li>
+      <li><strong>des professionnels de l'éducation</strong> – qui apportent leurs connaissances des conditions favorables aux expériences musicales des enfants.</li>
+    </ul>
+    <p>Qu'un enfant participe régulièrement à des activités musicales, qu'il n'en ait que peu l'occasion ou qu'il n'y participe pas du tout, chaque expérience compte.</p>
+  </div>
+</Base>
+) : (
+<Base title="About" path="/about" lang={lang}>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">About</p>
+      <h1>The project</h1>
+      <p class="intro">Musical care as a pathway to learning for all children in early childhood education and care.</p>
+    </div>
+  </section>
+
+  <div class="wrap prose">
+    <h2>Music. Participation. Care.</h2>
+    <p>Music is much more than learning how to play an instrument or developing musical skills. It is a way for children to express themselves, to communicate with others, and to explore the world around them.</p>
+    <p>Participation in music means more than simply being present. It is about actively taking part, sharing experiences, learning with others, and enjoying music together. Every child should have the opportunity to participate in ways that are meaningful to them.</p>
+    <p>Care means recognising and responding to each child's needs, interests and ways of experiencing music. It is about creating supportive and welcoming musical experiences where every child feels valued, encouraged and able to participate.</p>
+
+    <h2>What we do</h2>
+    <p>Music<span class="all">ALL</span> explores children's musical experiences through different research methods:</p>
+    <ul>
+      <li>Exploring what existing research tells us about children's participation in music.</li>
+      <li>Gathering parents' and caregivers' perspectives on children's access to musical activities with an online survey.</li>
+      <li>Learning more about families' experiences through follow-up interviews.</li>
+      <li>Exploring how children participate in musical activities in different educational settings through observations.</li>
+      <li>Understanding educators' experiences, perspectives and practices through teacher interviews.</li>
+    </ul>
+    <p>By listening to families, observing children, and asking the teachers, we aim to identify what supports or limits children's access to and participation in music.</p>
+
+    <h2>Who is it for?</h2>
+    <p>Music<span class="all">ALL</span> focuses particularly on children aged 4–12 who experience challenges and/or other identified disabilities and may be vulnerable to exclusion from musical activities.</p>
+    <p>The project welcomes the perspectives and experiences of:</p>
+    <ul>
+      <li><strong>Parents and caregivers</strong> – sharing their children's experiences, opportunities and challenges in accessing music.</li>
+      <li><strong>Teachers and educators</strong> – sharing their perspectives and experiences of supporting children's participation in musical activities.</li>
+      <li><strong>Educational professionals</strong> – contributing their knowledge of the conditions that support children's musical experiences.</li>
+    </ul>
+    <p>Whether a child regularly participates in music, has limited opportunities or does not participate at all, every experience matters.</p>
+  </div>
+</Base>
+)}
