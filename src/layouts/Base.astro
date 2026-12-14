@@ -23,6 +23,18 @@ const site = 'https://www.musicall.lu';
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Link previews (Teams, LinkedIn, WhatsApp, Slack…) show this title, text and picture. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MusicALL" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={site + path} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
+    <meta property="og:image" content={`${site}/images/share-${lang}.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.homeTitle} />
+    <meta name="twitter:card" content="summary_large_image" />
     {path !== '/404' && languages.map((l) => <link rel="alternate" hreflang={l.code} href={site + localize(path, l.code)} />)}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
