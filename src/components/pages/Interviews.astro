@@ -15,19 +15,20 @@ const t = {
     back: 'Take part!',
     kicker: 'Interviews',
     h1: 'Tell us your story',
-    voice: 'A conversation, not a test.',
-    intro: 'Some experiences need more than a questionnaire. In an interview, you can tell us in your own words what music means in the lives of the children you know, and what helps or hinders their participation.',
+    intro: [
+      "Sometimes, a questionnaire is not enough to capture people's experiences. An interview gives you the opportunity to share, in your own words, your perspectives on children's access to and participation in musical activities.",
+      "Whether you are a parent or caregiver sharing your child's experiences, or a teacher or professional reflecting on your work with children, we want to hear what you have experienced, what you feel works well, and what challenges or opportunities you encounter.",
+    ],
     whoH: 'Who can take part?',
     who: [
-      'Parents and carers of children in early childhood education and care',
+      'Parents and carers of children aged 4 to 12',
       'Teachers (general, music and special education teachers), educators and carers working with young children',
-      'Music professionals and other professionals supporting children with challenges and/or disabilities',
     ],
     howH: 'What to expect',
     how: [
       { b: 'A personal conversation', t: 'with a member of our research team, guided by a few open questions. There are no right or wrong answers.' },
       { b: 'At a time and place that suit you', t: 'in person, by phone or online.' },
-      { b: 'Confidential', t: 'what you share is treated confidentially and used for research purposes only. Your name will never appear in our publications.' },
+      { b: 'Confidential', t: 'the project has received approval from the Ethics Review Panel of the University of Luxembourg (ERP 26-057 MusicALL). What you share is treated confidentially and used for research purposes only. Your name will never appear in our publications.' },
       { b: 'Voluntary', t: 'you can stop at any time, without having to give a reason.' },
     ],
     ctaH: 'Interested?',
@@ -40,19 +41,20 @@ const t = {
     back: 'Participez !',
     kicker: 'Entretiens',
     h1: 'Racontez-nous votre expérience',
-    voice: 'Une conversation, pas un examen.',
-    intro: "Certaines expériences demandent plus qu'un questionnaire. Lors d'un entretien, vous pouvez nous dire avec vos propres mots ce que la musique représente dans la vie des enfants que vous connaissez, et ce qui favorise ou freine leur participation.",
+    intro: [
+      "Un questionnaire ne suffit pas toujours à saisir les expériences de chacun. Un entretien vous donne l'occasion de partager, avec vos propres mots, votre point de vue sur l'accès des enfants aux activités musicales et leur participation à celles-ci.",
+      "Que vous soyez parent ou accompagnant et que vous partagiez les expériences de votre enfant, ou enseignant ou professionnel et que vous reveniez sur votre travail auprès des enfants, nous souhaitons entendre ce que vous avez vécu, ce qui, selon vous, fonctionne bien, et les difficultés ou les possibilités que vous rencontrez.",
+    ],
     whoH: 'Qui peut participer ?',
     who: [
-      "Les parents et accompagnants d'enfants dans l'éducation et l'accueil de la petite enfance",
+      "Les parents et accompagnants d'enfants de 4 à 12 ans",
       'Les enseignants (généralistes, de musique et spécialisés), éducateurs et accompagnants travaillant avec de jeunes enfants',
-      "Les professionnels de la musique et autres professionnels qui accompagnent des enfants en difficulté et/ou en situation de handicap",
     ],
     howH: 'À quoi vous attendre',
     how: [
       { b: 'Une conversation personnelle', t: "avec un membre de notre équipe de recherche, guidée par quelques questions ouvertes. Il n'y a pas de bonne ou de mauvaise réponse." },
       { b: "Au moment et à l'endroit qui vous conviennent", t: 'en personne, par téléphone ou en ligne.' },
-      { b: 'Confidentiel', t: "ce que vous partagez est traité de manière confidentielle et utilisé uniquement à des fins de recherche. Votre nom n'apparaîtra jamais dans nos publications." },
+      { b: 'Confidentiel', t: "le projet a reçu l'approbation du comité d'éthique (Ethics Review Panel) de l'Université du Luxembourg (ERP 26-057 MusicALL). Ce que vous partagez est traité de manière confidentielle et utilisé uniquement à des fins de recherche. Votre nom n'apparaîtra jamais dans nos publications." },
       { b: 'Volontaire', t: 'vous pouvez arrêter à tout moment, sans avoir à vous justifier.' },
     ],
     ctaH: 'Intéressé·e ?',
@@ -66,7 +68,7 @@ const t = {
     <div class="wrap">
       <p class="kicker"><a class="crumb" href={to('/contribute')}>{t.back}</a> <span aria-hidden="true">›</span> {t.kicker}</p>
       <h1>{t.h1}</h1>
-      <p class="intro"><b class="voice">{t.voice}</b> {t.intro}</p>
+      {t.intro.map((para) => <p class="intro">{para}</p>)}
     </div>
   </section>
 
