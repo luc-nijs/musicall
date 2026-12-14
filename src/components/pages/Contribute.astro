@@ -11,6 +11,7 @@ const t = {
   en: {
     title: 'Take part!',
     description: 'Share your experience with MusicALL: take our online survey or take part in an interview. Your voice helps shape research and practice in Luxembourg.',
+    kicker: 'Take part!',
     h1: 'Every voice matters',
     intro: 'Parents, caregivers, teachers and educators. Everyone can contribute to this project. By sharing your experience, you help us build knowledge that is grounded in real lives, and that can inform more equitable practice for <span class="all">ALL</span> children in Luxembourg.',
     h2: 'How you can take part',
@@ -39,6 +40,7 @@ const t = {
   fr: {
     title: 'Participez !',
     description: "Partagez votre expérience avec MusicALL : répondez à notre enquête en ligne ou participez à un entretien. Votre voix contribue à la recherche et à la pratique au Luxembourg.",
+    kicker: 'Participez !',
     h1: 'Chaque voix compte',
     intro: "Parents, personnes qui s'occupent des enfants, enseignants et éducateurs. Chacun peut contribuer à ce projet. En partageant votre expérience, vous nous aidez à construire un savoir ancré dans la réalité, qui peut nourrir des pratiques plus équitables pour <span class=\"all\">TOUS</span> les enfants au Luxembourg.",
     h2: 'Comment participer',
@@ -69,6 +71,7 @@ const t = {
 <Base title={t.title} path={to('/contribute')} lang={lang} description={t.description}>
   <section class="page-head">
     <div class="wrap">
+      <p class="kicker">{t.kicker}</p>
       <h1>{t.h1}</h1>
       <p class="intro" set:html={t.intro}></p>
     </div>
