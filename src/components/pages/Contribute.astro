@@ -14,6 +14,9 @@ const t = {
     h1: 'Every voice matters',
     intro: 'Parents, caregivers, teachers and educators. Everyone can contribute to this project. By sharing your experience, you help us build knowledge that is grounded in real lives, and that can inform more equitable practice for <span class="all">ALL</span> children in Luxembourg.',
     h2: 'How you can take part',
+    who: 'Who can take part',
+    parents: 'Parents & caregivers',
+    teachers: 'Teachers & educators',
     lead: 'Choose the way that suits you best. Taking part is voluntary, and everything you share is treated confidentially.',
     survey: {
       tag: 'Online',
@@ -24,7 +27,7 @@ const t = {
     interviews: {
       tag: 'In conversation',
       h3: 'Interviews',
-      text: 'Would you like to tell your story in more depth? We invite parents and professionals to a personal conversation with a member of our team, at a time and place that suit you.',
+      text: 'Would you like to tell your story in more depth? We invite parents, caregivers, teachers and educators to a personal conversation with a member of our team, at a time and place that suit you.',
       cta: 'Find out more',
     },
     questions: 'Questions?',
@@ -36,6 +39,9 @@ const t = {
     h1: 'Chaque voix compte',
     intro: "Parents, personnes qui s'occupent des enfants, enseignants et éducateurs. Chacun peut contribuer à ce projet. En partageant votre expérience, vous nous aidez à construire un savoir ancré dans la réalité, qui peut nourrir des pratiques plus équitables pour <span class=\"all\">TOUS</span> les enfants au Luxembourg.",
     h2: 'Comment participer',
+    who: 'Qui peut participer',
+    parents: 'Parents et accompagnants',
+    teachers: 'Enseignants et éducateurs',
     lead: 'Choisissez la manière qui vous convient le mieux. La participation est volontaire et tout ce que vous partagez est traité de manière confidentielle.',
     survey: {
       tag: 'En ligne',
@@ -46,7 +52,7 @@ const t = {
     interviews: {
       tag: 'En conversation',
       h3: 'Entretiens',
-      text: "Vous souhaitez raconter votre expérience plus en détail ? Nous invitons parents et professionnels à un entretien personnel avec un membre de notre équipe, au moment et à l'endroit qui vous conviennent.",
+      text: "Vous souhaitez raconter votre expérience plus en détail ? Nous invitons parents, accompagnants, enseignants et éducateurs à un entretien personnel avec un membre de notre équipe, au moment et à l'endroit qui vous conviennent.",
       cta: 'En savoir plus',
     },
     questions: 'Des questions ?',
@@ -73,6 +79,10 @@ const t = {
         </span>
         <span class="way-tag">{t.survey.tag}</span>
         <h3>{t.survey.h3}</h3>
+        <div class="way-who">
+          <span class="way-who-label">{t.who}</span>
+          <span class="who-pill parents">{t.parents}</span>
+        </div>
         <p>{t.survey.text}</p>
         <span class="way-cta">{t.survey.cta} →</span>
       </a>
@@ -83,6 +93,11 @@ const t = {
         </span>
         <span class="way-tag">{t.interviews.tag}</span>
         <h3>{t.interviews.h3}</h3>
+        <div class="way-who">
+          <span class="way-who-label">{t.who}</span>
+          <span class="who-pill parents">{t.parents}</span>
+          <span class="who-pill teachers">{t.teachers}</span>
+        </div>
         <p>{t.interviews.text}</p>
         <span class="way-cta">{t.interviews.cta} →</span>
       </a>
