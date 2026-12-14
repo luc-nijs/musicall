@@ -44,7 +44,7 @@ const site = 'https://www.musicall.lu';
         <nav class="menu" id="menu" aria-label="Site">
           <ul>
             {nav[lang].map((item) => (
-              <li><a href={item.href} aria-current={item.href === path ? 'page' : undefined}>{item.label}</a></li>
+              <li><a href={item.href} aria-current={item.href === path ? 'page' : (!isHome && item.href !== '/' && item.href !== '/fr/' && path.startsWith(item.href + '/')) ? 'true' : undefined}>{item.label}</a></li>
             ))}
           </ul>
         </nav>

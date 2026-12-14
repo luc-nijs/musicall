@@ -1,0 +1,96 @@
+---
+// The Contribute page, in English (src/pages/contribute.astro) and French (src/pages/fr/contribute.astro).
+import Base from '../../layouts/Base.astro';
+import { localize } from '../../data/i18n.js';
+
+interface Props { lang: 'en' | 'fr' }
+const { lang } = Astro.props;
+const to = (p) => localize(p, lang);
+
+const t = {
+  en: {
+    title: 'Take part!',
+    description: 'Share your experience with MusicALL: take our online survey or take part in an interview. Your voice helps shape research and practice in Luxembourg.',
+    h1: 'Every voice matters',
+    intro: 'Parents, caregivers, teachers and educators. Everyone can contribute to this project. By sharing your experience, you help us build knowledge that is grounded in real lives, and that can inform more equitable practice for <span class="all">ALL</span> children in Luxembourg.',
+    h2: 'How you can take part',
+    lead: 'Choose the way that suits you best. Taking part is voluntary, and everything you share is treated confidentially.',
+    survey: {
+      tag: 'Online',
+      h3: 'Survey',
+      text: 'Do you have a child aged 4–12? Tell us about their musical activities in a short online questionnaire, available in English, French, German and Portuguese.',
+      cta: 'Take the survey',
+    },
+    interviews: {
+      tag: 'In conversation',
+      h3: 'Interviews',
+      text: 'Would you like to tell your story in more depth? We invite parents and professionals to a personal conversation with a member of our team, at a time and place that suit you.',
+      cta: 'Find out more',
+    },
+    questions: 'Questions?',
+    contact: 'Contact us',
+  },
+  fr: {
+    title: 'Participez !',
+    description: "Partagez votre expérience avec MusicALL : répondez à notre enquête en ligne ou participez à un entretien. Votre voix contribue à la recherche et à la pratique au Luxembourg.",
+    h1: 'Chaque voix compte',
+    intro: "Parents, personnes qui s'occupent des enfants, enseignants et éducateurs. Chacun peut contribuer à ce projet. En partageant votre expérience, vous nous aidez à construire un savoir ancré dans la réalité, qui peut nourrir des pratiques plus équitables pour <span class=\"all\">TOUS</span> les enfants au Luxembourg.",
+    h2: 'Comment participer',
+    lead: 'Choisissez la manière qui vous convient le mieux. La participation est volontaire et tout ce que vous partagez est traité de manière confidentielle.',
+    survey: {
+      tag: 'En ligne',
+      h3: 'Enquête',
+      text: "Vous avez un enfant de 4 à 12 ans ? Parlez-nous de ses activités musicales dans un court questionnaire en ligne, disponible en anglais, français, allemand et portugais.",
+      cta: "Répondre à l'enquête",
+    },
+    interviews: {
+      tag: 'En conversation',
+      h3: 'Entretiens',
+      text: "Vous souhaitez raconter votre expérience plus en détail ? Nous invitons parents et professionnels à un entretien personnel avec un membre de notre équipe, au moment et à l'endroit qui vous conviennent.",
+      cta: 'En savoir plus',
+    },
+    questions: 'Des questions ?',
+    contact: 'Nous contacter',
+  },
+}[lang];
+---
+<Base title={t.title} path={to('/contribute')} lang={lang} description={t.description}>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>{t.h1}</h1>
+      <p class="intro" set:html={t.intro}></p>
+    </div>
+  </section>
+
+  <div class="wrap prose contribute">
+    <h2>{t.h2}</h2>
+    <p>{t.lead}</p>
+
+    <div class="ways">
+      <a class="way survey" href={to('/contribute/survey')}>
+        <span class="way-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3.5h6v2.5H9z"/><path d="m8.5 11 1.5 1.5 3-3"/><path d="M8.5 16.5h7"/></svg>
+        </span>
+        <span class="way-tag">{t.survey.tag}</span>
+        <h3>{t.survey.h3}</h3>
+        <p>{t.survey.text}</p>
+        <span class="way-cta">{t.survey.cta} →</span>
+      </a>
+
+      <a class="way interviews" href={to('/contribute/interviews')}>
+        <span class="way-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/></svg>
+        </span>
+        <span class="way-tag">{t.interviews.tag}</span>
+        <h3>{t.interviews.h3}</h3>
+        <p>{t.interviews.text}</p>
+        <span class="way-cta">{t.interviews.cta} →</span>
+      </a>
+    </div>
+
+    <div class="contact-card ask">
+      <h2>{t.questions}</h2>
+      <a class="btn solid" href={to('/contact')}>{t.contact}</a>
+    </div>
+  </div>
+</Base>

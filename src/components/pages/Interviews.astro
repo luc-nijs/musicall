@@ -1,0 +1,92 @@
+---
+// The Interviews page, a subpage of Contribute, in English (src/pages/contribute/interviews.astro)
+// and French (src/pages/fr/contribute/interviews.astro).
+import Base from '../../layouts/Base.astro';
+import { localize } from '../../data/i18n.js';
+
+interface Props { lang: 'en' | 'fr' }
+const { lang } = Astro.props;
+const to = (p) => localize(p, lang);
+
+const t = {
+  en: {
+    title: 'Interviews',
+    description: 'Take part in a MusicALL interview: share your experience of children’s musical activities in educational settings in Luxembourg in a personal conversation with our team.',
+    back: 'Take part!',
+    kicker: 'Interviews',
+    h1: 'Tell us your story',
+    voice: 'A conversation, not a test.',
+    intro: 'Some experiences need more than a questionnaire. In an interview, you can tell us in your own words what music means in the lives of the children you know, and what helps or hinders their participation.',
+    whoH: 'Who can take part?',
+    who: [
+      'Parents and carers of children in early childhood education and care',
+      'Educators, teachers and carers working with young children',
+      'Music professionals and other professionals supporting children with challenges and/or disabilities',
+    ],
+    howH: 'What to expect',
+    how: [
+      { b: 'A personal conversation', t: 'with a member of our research team, guided by a few open questions. There are no right or wrong answers.' },
+      { b: 'At a time and place that suit you', t: 'in person, by phone or online.' },
+      { b: 'Confidential', t: 'what you share is treated confidentially and used for research purposes only. Your name will never appear in our publications.' },
+      { b: 'Voluntary', t: 'you can stop at any time, without having to give a reason.' },
+    ],
+    ctaH: 'Interested?',
+    cta: 'Send us a short message through the contact page and we will get back to you to arrange a conversation.',
+    contact: 'Contact us',
+  },
+  fr: {
+    title: 'Entretiens',
+    description: "Participez à un entretien MusicALL : partagez votre expérience des activités musicales des enfants dans les structures éducatives au Luxembourg lors d'une conversation personnelle avec notre équipe.",
+    back: 'Participez !',
+    kicker: 'Entretiens',
+    h1: 'Racontez-nous votre expérience',
+    voice: 'Une conversation, pas un examen.',
+    intro: "Certaines expériences demandent plus qu'un questionnaire. Lors d'un entretien, vous pouvez nous dire avec vos propres mots ce que la musique représente dans la vie des enfants que vous connaissez, et ce qui favorise ou freine leur participation.",
+    whoH: 'Qui peut participer ?',
+    who: [
+      "Les parents et accompagnants d'enfants dans l'éducation et l'accueil de la petite enfance",
+      'Les éducateurs, enseignants et accompagnants travaillant avec de jeunes enfants',
+      "Les professionnels de la musique et autres professionnels qui accompagnent des enfants en difficulté et/ou en situation de handicap",
+    ],
+    howH: 'À quoi vous attendre',
+    how: [
+      { b: 'Une conversation personnelle', t: "avec un membre de notre équipe de recherche, guidée par quelques questions ouvertes. Il n'y a pas de bonne ou de mauvaise réponse." },
+      { b: "Au moment et à l'endroit qui vous conviennent", t: 'en personne, par téléphone ou en ligne.' },
+      { b: 'Confidentiel', t: "ce que vous partagez est traité de manière confidentielle et utilisé uniquement à des fins de recherche. Votre nom n'apparaîtra jamais dans nos publications." },
+      { b: 'Volontaire', t: 'vous pouvez arrêter à tout moment, sans avoir à vous justifier.' },
+    ],
+    ctaH: 'Intéressé·e ?',
+    cta: 'Envoyez-nous un court message via la page de contact et nous reviendrons vers vous pour convenir d’un entretien.',
+    contact: 'Nous contacter',
+  },
+}[lang];
+---
+<Base title={t.title} path={to('/contribute/interviews')} lang={lang} description={t.description}>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker"><a class="crumb" href={to('/contribute')}>{t.back}</a> <span aria-hidden="true">›</span> {t.kicker}</p>
+      <h1>{t.h1}</h1>
+      <p class="intro"><b class="voice">{t.voice}</b> {t.intro}</p>
+    </div>
+  </section>
+
+  <div class="wrap prose interview">
+    <h2>{t.whoH}</h2>
+    <ul>
+      {t.who.map((w) => <li>{w}</li>)}
+    </ul>
+
+    <h2>{t.howH}</h2>
+    <ul class="expect">
+      {t.how.map((h) => <li><b>{h.b}</b>: {h.t}</li>)}
+    </ul>
+
+    <div class="contact-card ask">
+      <div>
+        <h2>{t.ctaH}</h2>
+        <p>{t.cta}</p>
+      </div>
+      <a class="btn solid" href={to('/contact')}>{t.contact}</a>
+    </div>
+  </div>
+</Base>

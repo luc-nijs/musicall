@@ -3,7 +3,7 @@ export const nav = {
   en: [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },
-    { label: 'Survey', href: '/survey' },
+    { label: 'Take part!', href: '/contribute' },
     { label: 'Team', href: '/team' },
     // Hidden from the menu for now; the page still exists at /thanks.
     // { label: 'Thanks!', href: '/thanks' },
@@ -12,7 +12,7 @@ export const nav = {
   fr: [
     { label: 'Accueil', href: '/fr/' },
     { label: 'Le projet', href: '/fr/about' },
-    { label: 'Enquête', href: '/fr/survey' },
+    { label: 'Participez !', href: '/fr/contribute' },
     { label: 'Équipe', href: '/fr/team' },
     // Hidden from the menu for now; the page still exists at /fr/thanks.
     // { label: 'Merci !', href: '/fr/thanks' },

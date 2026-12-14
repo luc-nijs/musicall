@@ -107,6 +107,6 @@ export function newsHtml(recs, lang = 'en') {
 
 // Shown until the sheet exists (SHEET_CSV_URL empty), so the box is not empty.
 export const EXAMPLE_NEWS = [
-  { text: 'Example item: the **call** for participating childcare centres will open soon. Sed do eiusmod tempor.', link: '/survey', picture: '', until: '' },
+  { text: 'Example item: the **call** for participating childcare centres will open soon. Sed do eiusmod tempor.', link: '/contribute/survey', picture: '', until: '' },
   { text: 'Example item: the **MusicALL** team held its kick-off meeting. Lorem ipsum dolor sit amet.', link: '/about', picture: '', until: '' },
 ];

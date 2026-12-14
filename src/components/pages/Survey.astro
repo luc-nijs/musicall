@@ -1,5 +1,6 @@
 ---
-// The Survey page, in English (src/pages/survey.astro) and French (src/pages/fr/survey.astro).
+// The Survey page, a subpage of Take part! (/contribute), in English (src/pages/contribute/survey.astro)
+// and French (src/pages/fr/contribute/survey.astro).
 import Base from '../../layouts/Base.astro';
 import { localize } from '../../data/i18n.js';
 
@@ -20,6 +21,7 @@ const t = {
     title: 'Survey',
     description: "Do you have a child aged 4–12? Take part in the MusicALL online survey about children's musical activities in educational settings in Luxembourg.",
     kicker: 'Survey',
+    back: 'Take part!',
     h1: 'Do you have a child aged 4–12?',
     voice: 'We need your voice!',
     h2: 'Take part in our online survey',
@@ -32,6 +34,7 @@ const t = {
     title: 'Enquête',
     description: "Vous avez un enfant de 4 à 12 ans ? Participez à l'enquête en ligne MusicALL sur les activités musicales des enfants dans les structures éducatives au Luxembourg.",
     kicker: 'Enquête',
+    back: 'Participez !',
     h1: 'Vous avez un enfant de 4 à 12 ans ?',
     voice: 'Nous avons besoin de votre voix !',
     h2: 'Participez à notre enquête en ligne',
@@ -42,10 +45,10 @@ const t = {
   },
 }[lang];
 ---
-<Base title={t.title} path={localize('/survey', lang)} lang={lang} description={t.description}>
+<Base title={t.title} path={localize('/contribute/survey', lang)} lang={lang} description={t.description}>
   <section class="page-head">
     <div class="wrap">
-      <p class="kicker">{t.kicker}</p>
+      <p class="kicker"><a class="crumb" href={localize('/contribute', lang)}>{t.back}</a> <span aria-hidden="true">›</span> {t.kicker}</p>
       <h1>{t.h1}</h1>
       {lang === 'fr'
         ? <p class="intro"><b class="voice">{t.voice}</b> Notre projet, Music<span class="all">ALL</span>, étudie l’accès des enfants aux activités musicales et leur participation à celles-ci dans les structures éducatives au Luxembourg.</p>
