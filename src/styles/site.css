@@ -210,6 +210,7 @@ h3 { font: 700 22px/1.3 var(--serif); }
 .who-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #fff; border: 1.5px solid rgba(36, 50, 56, .18); color: var(--ink); font-size: 14px; font-weight: 700; }
 .who-pill::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--honey); }
 .who-pill.teachers::before { background: var(--teal); }
+.who-pill.organisations::before { background: var(--coral); }
 .who-note { width: 100%; font-size: 14px; font-style: italic; color: var(--soft); }
 @media (max-width: 680px) { .ways { grid-template-columns: 1fr; } .way { padding: 22px 20px; } }
 
