@@ -9,8 +9,12 @@ const { title, path, lang = 'en' } = Astro.props;
 const t = ui[lang];
 const description = Astro.props.description || t.description;
 const isHome = path === '/' || path === '/fr/';
+// Pages kept out of search results: the thank-you page after a form, and the error page.
+const noIndex = path === '/404' || path.endsWith('/thanks');
 const fullTitle = isHome ? t.homeTitle : `${title} | MusicALL`;
 const site = 'https://www.musicall.lu';
+// The address as GitHub Pages serves it: every page but the home page ends in a slash (/about redirects to /about/).
+const pageUrl = (p: string) => site + (p.endsWith('/') ? p : p + '/');
 ---
 <!doctype html>
 <html lang={lang}>
@@ -19,6 +23,7 @@ const site = 'https://www.musicall.lu';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noIndex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl(path)} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -28,14 +33,14 @@ const site = 'https://www.musicall.lu';
     <meta property="og:site_name" content="MusicALL" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={site + path} />
+    <meta property="og:url" content={pageUrl(path)} />
     <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
     <meta property="og:image" content={`${site}/images/share-${lang}.png`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={t.homeTitle} />
     <meta name="twitter:card" content="summary_large_image" />
-    {path !== '/404' && languages.map((l) => <link rel="alternate" hreflang={l.code} href={site + localize(path, l.code)} />)}
+    {path !== '/404' && languages.map((l) => <link rel="alternate" hreflang={l.code} href={pageUrl(localize(path, l.code))} />)}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet" />
@@ -94,5 +99,14 @@ const site = 'https://www.musicall.lu';
         });
       })();
     </script>
+
+    <!-- Statcounter (visitor statistics, invisible counter). Project 13381770 at statcounter.com. -->
+    <script is:inline>
+      var sc_project = 13381770;
+      var sc_invisible = 1;
+      var sc_security = '425081b7';
+    </script>
+    <script is:inline src="https://www.statcounter.com/counter/counter.js" async></script>
+    <noscript><div class="statcounter"><img class="statcounter" src="https://c.statcounter.com/13381770/0/425081b7/1/" alt="" referrerpolicy="no-referrer-when-downgrade" /></div></noscript>
   </body>
 </html>
